@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# dev build output (see next.config.ts distDir)
+/.next-dev/
+
+# allow committing the example env
+!.env.example
