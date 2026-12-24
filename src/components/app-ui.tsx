@@ -128,6 +128,7 @@ const AGENT_STATUS: Record<UserStatus, { color: string; label: string }> = {
   ONLINE: { color: "success", label: "Available" },
   BUSY: { color: "warning", label: "Busy" },
   OFFLINE: { color: "default", label: "Offline" },
+  INACTIVE: { color: "error", label: "Inactive" },
 };
 
 export function StatusBadge({

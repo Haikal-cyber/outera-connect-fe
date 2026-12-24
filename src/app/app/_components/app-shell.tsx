@@ -14,6 +14,7 @@ const AGENT_STATUS: Record<UserStatus, { label: string; dot: string; text: strin
   ONLINE: { label: "Tersedia", dot: "bg-oc-success-dot", text: "text-oc-success" },
   BUSY: { label: "Sibuk", dot: "bg-oc-warning-dot", text: "text-oc-warning" },
   OFFLINE: { label: "Offline", dot: "bg-oc-ash", text: "text-oc-slate" },
+  INACTIVE: { label: "Nonaktif", dot: "bg-oc-danger-dot", text: "text-oc-danger" },
 };
 
 function initials(name: string | undefined): string {

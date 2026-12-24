@@ -11,6 +11,7 @@ import {
   Headset,
   Plus,
   Search,
+  Trash2,
   Truck,
   UserPlus,
   X,
@@ -21,6 +22,7 @@ import {
   useAgents,
   useChannelAccounts,
   useCreateDepartment,
+  useDeleteDepartment,
   useDepartmentMembers,
   useDepartmentMembership,
   useDepartments,
@@ -47,6 +49,7 @@ const STATUS_CHIP: Record<UserStatus, { label: string; cls: string; dot: string 
   ONLINE: { label: "Tersedia", cls: "bg-oc-success-bg text-oc-success", dot: "bg-oc-success-dot" },
   BUSY: { label: "Sibuk", cls: "bg-oc-warning-bg text-oc-warning", dot: "bg-oc-warning-dot" },
   OFFLINE: { label: "Offline", cls: "bg-oc-canvas text-oc-slate", dot: "bg-oc-slate" },
+  INACTIVE: { label: "Nonaktif", cls: "bg-oc-danger-bg text-oc-danger", dot: "bg-oc-danger-dot" },
 };
 
 const DEPT_ICONS: [RegExp, typeof Headset][] = [
@@ -71,6 +74,8 @@ const AV_STYLES = [
 ];
 
 function DeptCard({ dept, onManage }: { dept: Department; onManage: () => void }) {
+  const { message, modal } = App.useApp();
+  const deleteDept = useDeleteDepartment();
   const members = useDepartmentMembers(dept.id);
   const channels = useChannelAccounts();
   const Icon = deptIcon(dept.name);
@@ -93,13 +98,37 @@ function DeptCard({ dept, onManage }: { dept: Department; onManage: () => void }
             {sessions.length > 0 && `  ·  ${sessions.join(" · ")}`}
           </span>
         </div>
-        <button
-          type="button"
-          onClick={onManage}
-          className="text-[11px] font-medium text-oc-accent"
-        >
-          Kelola
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() =>
+              modal.confirm({
+                title: `Hapus ${dept.name}?`,
+                content:
+                  "Keanggotaan agen dibubarkan; kanal dan riwayat percakapan tetap ada tanpa departemen.",
+                okText: "Hapus",
+                okButtonProps: { danger: true },
+                cancelText: "Batal",
+                onOk: () =>
+                  deleteDept.mutateAsync(dept.id).then(
+                    () => message.success("Departemen dihapus."),
+                    (e) => message.error(e.message),
+                  ),
+              })
+            }
+            className="flex size-6 items-center justify-center rounded-md border border-oc-field text-oc-danger"
+            aria-label={`Hapus ${dept.name}`}
+          >
+            <Trash2 size={12} />
+          </button>
+          <button
+            type="button"
+            onClick={onManage}
+            className="text-[11px] font-medium text-oc-accent"
+          >
+            Kelola
+          </button>
+        </div>
       </div>
       <div className="flex w-full items-center">
         {memberList.slice(0, 3).map((m, i) => (
@@ -514,6 +543,7 @@ function AgentEditModal({
                 ["ONLINE", "Tersedia"],
                 ["BUSY", "Sibuk"],
                 ["OFFLINE", "Offline"],
+                ["INACTIVE", "Nonaktif"],
               ] as [UserStatus, string][]
             ).map(([value, label]) => ({ value, label }))}
             className="!h-10 w-full"
@@ -568,10 +598,11 @@ export default function TeamsPage() {
   const list = useMemo(() => agents.data?.data ?? [], [agents.data]);
   const visible = showAll ? list : list.slice(0, INITIAL_ROWS);
   const counts = useMemo(() => {
-    const c = { online: 0, busy: 0, offline: 0 };
+    const c = { online: 0, busy: 0, offline: 0, inactive: 0 };
     for (const a of list) {
       if (a.status === "ONLINE") c.online++;
       else if (a.status === "BUSY") c.busy++;
+      else if (a.status === "INACTIVE") c.inactive++;
       else c.offline++;
     }
     return c;
@@ -583,19 +614,30 @@ export default function TeamsPage() {
   const updateAgent = useUpdateAgent();
 
   function agentMenu(a: Agent) {
+    const inactive = a.status === "INACTIVE";
     return {
       items: [
         { key: "edit", label: "Edit agen" },
-        {
-          key: "status-online",
-          label: "Set Tersedia",
-          disabled: a.status === "ONLINE",
-        },
-        {
-          key: "status-offline",
-          label: "Set Offline",
-          disabled: a.status === "OFFLINE",
-        },
+        ...(inactive
+          ? [{ key: "activate", label: "Aktifkan agen" }]
+          : [
+              {
+                key: "status-online",
+                label: "Set Tersedia",
+                disabled: a.status === "ONLINE",
+              },
+              {
+                key: "status-offline",
+                label: "Set Offline",
+                disabled: a.status === "OFFLINE",
+              },
+              {
+                key: "deactivate",
+                label: "Nonaktifkan agen",
+                danger: true,
+                disabled: a.id === me?.id,
+              },
+            ]),
       ],
       onClick: ({ key }: { key: string }) => {
         if (key === "edit") setEditAgent(a);
@@ -604,6 +646,19 @@ export default function TeamsPage() {
             { id: a.id, status: key === "status-online" ? "ONLINE" : "OFFLINE" },
             {
               onSuccess: () => message.success(`Status ${a.name} diperbarui.`),
+              onError: (e) => message.error(e.message),
+            },
+          );
+        }
+        if (key === "deactivate" || key === "activate") {
+          const toActive = key === "activate";
+          updateAgent.mutate(
+            { id: a.id, status: toActive ? "OFFLINE" : "INACTIVE" },
+            {
+              onSuccess: () =>
+                message.success(
+                  toActive ? `${a.name} diaktifkan.` : `${a.name} dinonaktifkan.`,
+                ),
               onError: (e) => message.error(e.message),
             },
           );
@@ -800,6 +855,7 @@ export default function TeamsPage() {
             <span className="text-[11px] text-oc-slate">
               Menampilkan {visible.length} dari {list.length} agen · {counts.online}{" "}
               tersedia, {counts.busy} sibuk, {counts.offline} offline
+              {counts.inactive > 0 && `, ${counts.inactive} nonaktif`}
             </span>
             {!showAll && list.length > INITIAL_ROWS && (
               <button

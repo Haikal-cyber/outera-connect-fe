@@ -7,7 +7,7 @@ export const ACCESS_COOKIE = "outera_at";
 // ---------- Enums (UPPER_SNAKE, mirror Prisma) ----------
 
 export type UserRole = "ADMIN" | "SUPERVISOR" | "AGENT";
-export type UserStatus = "ONLINE" | "BUSY" | "OFFLINE";
+export type UserStatus = "ONLINE" | "BUSY" | "OFFLINE" | "INACTIVE";
 
 export type ChannelType =
   | "WHATSAPP"
