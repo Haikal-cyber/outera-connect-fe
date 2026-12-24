@@ -604,7 +604,7 @@ function QueueCard({
                     <span className="text-xs font-medium leading-tight text-oc-ink">
                       {c.contact.name}
                     </span>
-                    {c.channelAccount.type === "WHATSAPP" && (
+                    {c.channelAccount?.type === "WHATSAPP" && (
                       <WhatsAppGlyph className="size-[11px] shrink-0 text-oc-wa-dark" />
                     )}
                   </span>

@@ -139,7 +139,7 @@ export interface Conversation {
   assignedAt: string | null;
   resolvedAt: string | null;
   contact: Contact;
-  channelAccount: ChannelAccount;
+  channelAccount: ChannelAccount | null;
   department: Department | null;
   assignee: Pick<Agent, "id" | "name" | "status"> | null;
   lastMessage?: Pick<Message, "body" | "type" | "direction" | "createdAt"> | null;

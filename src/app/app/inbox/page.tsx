@@ -650,8 +650,9 @@ function ThreadColumn({
         <div className="flex w-full items-center gap-1.5 pb-2">
           <WhatsAppGlyph className="h-3 w-auto text-oc-wa-dark" />
           <span className="flex-1 font-body text-[10px] text-oc-slate">
-            Mengirim via WhatsApp · {conv.channelAccount.name}
-            {conv.channelAccount.phone ? ` (${conv.channelAccount.phone})` : ""}
+            {conv.channelAccount
+              ? `Mengirim via WhatsApp · ${conv.channelAccount.name}${conv.channelAccount.phone ? ` (${conv.channelAccount.phone})` : ""}`
+              : "Kanal sudah dihapus — hanya catatan internal"}
           </span>
           <button
             type="button"
