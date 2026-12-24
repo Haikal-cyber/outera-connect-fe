@@ -427,7 +427,7 @@ function ChatRow({
             </span>
           )}
         </div>
-        <div className="flex w-full items-center gap-1.5 pt-0.5">
+        <div className="flex w-full flex-wrap items-center gap-1.5 pt-0.5">
           <span
             className={cn(
               "h-5 rounded-full px-2 font-body text-[10px] leading-5 font-medium",
@@ -443,6 +443,11 @@ function ChatRow({
           ) : (
             <span className="font-body text-[10px] text-oc-warning">
               Belum ditugaskan
+            </span>
+          )}
+          {c.channelAccount && (
+            <span className="h-5 rounded-full bg-oc-wa-bg px-2 font-body text-[10px] leading-5 font-medium text-oc-wa-ink">
+              {c.channelAccount.name}
             </span>
           )}
         </div>
@@ -528,7 +533,7 @@ function ThreadColumn({
             </span>
           </div>
           <div className="flex h-fit min-w-0 flex-col gap-0.5">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="truncate font-body text-sm leading-tight font-semibold text-oc-ink">
                 {conv.contact.name}
               </span>
@@ -540,6 +545,11 @@ function ThreadColumn({
               >
                 {chip.label}
               </span>
+              {conv.channelAccount && (
+                <span className="h-5 shrink-0 rounded-full bg-oc-wa-bg px-2 font-body text-[10px] leading-5 font-medium text-oc-wa-ink">
+                  {conv.channelAccount.name}
+                </span>
+              )}
             </div>
             <div className="flex items-center gap-1.5">
               <WhatsAppGlyph className="h-3 w-auto shrink-0 text-oc-wa-dark" />

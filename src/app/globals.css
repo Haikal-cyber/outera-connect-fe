@@ -40,6 +40,8 @@
   /* Channel — channel/* (WhatsApp green is a channel indicator, never a brand color) */
   --color-oc-wa: #25d366;
   --color-oc-wa-dark: #128c7e;
+  --color-oc-wa-bg: #e9f8ef;
+  --color-oc-wa-ink: #0d6b52;
 }
 
 body {
