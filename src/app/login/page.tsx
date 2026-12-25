@@ -63,7 +63,6 @@ export default function LoginPage() {
       {/* Brand Panel */}
       <section className="relative hidden w-[520px] flex-col justify-between overflow-clip bg-oc-navy p-12 lg:flex">
         <div className="absolute -right-40 -bottom-40 size-[420px] rounded-full border-[40px] border-white/10" />
-        <div className="absolute top-24 right-16 size-24 rounded-full bg-oc-accent opacity-20" />
 
         {/* Brand Top */}
         <div className="relative flex w-full items-center gap-3">
@@ -109,12 +108,9 @@ export default function LoginPage() {
         </div>
 
         {/* Brand Foot */}
-        <div className="relative flex w-full items-center justify-between">
-          <span className="font-body text-[11px] text-oc-soft">
-            Dipercaya tim CX di Indonesia
-          </span>
+        <div className="relative flex w-full items-center justify-end">
           <span className="font-body text-[10px] text-oc-soft">
-            © 2025 Outera
+            © 2024 Outera
           </span>
         </div>
       </section>
