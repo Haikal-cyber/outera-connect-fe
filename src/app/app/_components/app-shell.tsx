@@ -133,7 +133,7 @@ function Sidebar() {
       <div className="flex items-center gap-2.5 px-5 pb-4 pt-5">
         <OuteraMark size={32} />
         <span className="font-display text-sm font-semibold leading-tight tracking-[-0.2px] text-oc-ink">
-          Outera Connect
+          Outera — Connect
         </span>
       </div>
 

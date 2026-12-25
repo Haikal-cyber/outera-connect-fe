@@ -70,7 +70,7 @@ export default function LoginPage() {
           <OuteraMark size={40} />
           <div className="flex h-fit flex-col">
             <span className="font-display text-[15px] leading-tight font-semibold text-white">
-              Outera Connect
+              Outera — Connect
             </span>
             <span className="font-body text-[10px] text-oc-soft">
               Every Conversation, One Platform
