@@ -26,7 +26,7 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "OUTERA CONNECT",
+  title: "Outera — Connect",
   description: "Every Conversation, One Platform.",
 };
 
